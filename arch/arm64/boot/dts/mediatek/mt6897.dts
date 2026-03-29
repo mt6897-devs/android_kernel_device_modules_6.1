@@ -168,7 +168,7 @@
 			    kasan.page_alloc.sample=1 \
 			    8250.nr_uarts=4 cgroup.memory=nosocket,nokmem \
 			    androidboot.hardware=mt6897 disable_dma32=on \
-			    vmalloc=400M swiotlb=noforce \
+			    swiotlb=noforce \
 			    firmware_class.path=/vendor/firmware";
 		kaslr-seed = <0 0>;
 		mkp_panic="on";

@@ -114,7 +114,7 @@ static int fg_read_word(struct bq_fg_chip *bq, u8 reg, u16 *val)
 	*val = (data[1] << 8) | data[0];
 
 	if (reg == bq->regs[BQ_FG_REG_TEMP]) {
-		fg_err("%s: reg=0x%02x, val=0x%02x,0x%02x\n", __func__,
+		fg_dbg("%s: reg=0x%02x, val=0x%02x,0x%02x\n", __func__,
 			reg, data[1], data[0]);
 	}
 
@@ -369,7 +369,7 @@ retry:
 		if(bq->i2c_error_count > 0)
 			bq->i2c_error_count = 0;
 	}
-	fg_err("%s read FG TBAT = %d\n", bq->log_tag, tbat);
+	fg_dbg("%s read FG TBAT = %d\n", bq->log_tag, tbat);
 	if (!tbat)
 		tbat = 2980;
 
@@ -1101,7 +1101,7 @@ static void fg_update_status(struct bq_fg_chip *bq)
 	fg_read_volt(bq);
 	fg_read_status(bq);
 	mutex_unlock(&bq->data_lock);
-	fg_err("%s fg_update rsoc=%d, raw_soc=%d, vbat=%d, cycle_count=%d\n", __func__, bq->rsoc, bq->raw_soc, bq->vbat, bq->cycle_count);
+	fg_dbg("%s fg_update rsoc=%d, raw_soc=%d, vbat=%d, cycle_count=%d\n", __func__, bq->rsoc, bq->raw_soc, bq->vbat, bq->cycle_count);
 
 	if (!battery_get_psy(bq)) {
 		fg_err("%s fg_update failed to get battery psy\n", bq->log_tag);
@@ -1156,7 +1156,7 @@ static int charge_eoc_get(struct bq_fg_chip *gm,
 		*val = gm->charge_eoc;
 	else
 		*val = 0;
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1166,7 +1166,7 @@ static int charge_eoc_set(struct bq_fg_chip *gm,
 {
 	if (gm)
 		fg_set_charge_eoc(gm, !!val);
-	fg_err("%s %d\n", __func__, val);
+	fg_dbg("%s %d\n", __func__, val);
 	return 0;
 }
 
@@ -1178,7 +1178,7 @@ static int fastcharge_mode_get(struct bq_fg_chip *gm,
 		*val = gm->fast_chg;
 	else
 		*val = 0;
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1188,7 +1188,7 @@ static int fastcharge_mode_set(struct bq_fg_chip *gm,
 {
 	if (gm)
 		fg_set_fastcharge_mode(gm, !!val);
-	fg_err("%s %d\n", __func__, val);
+	fg_dbg("%s %d\n", __func__, val);
 	return 0;
 }
 
@@ -1200,7 +1200,7 @@ static int monitor_delay_get(struct bq_fg_chip *gm,
 		*val = gm->monitor_delay;
 	else
 		*val = 0;
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1210,7 +1210,7 @@ static int monitor_delay_set(struct bq_fg_chip *gm,
 {
 	if (gm)
 		gm->monitor_delay = val;
-	fg_err("%s %d\n", __func__, val);
+	fg_dbg("%s %d\n", __func__, val);
 	return 0;
 }
 
@@ -1222,7 +1222,7 @@ static int fcc_get(struct bq_fg_chip *gm,
 		*val = gm->fcc;
 	else
 		*val = 0;
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1234,7 +1234,7 @@ static int rm_get(struct bq_fg_chip *gm,
 		*val = gm->rm;
 	else
 		*val = 0;
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1246,7 +1246,7 @@ static int rsoc_get(struct bq_fg_chip *gm,
 		*val = gm->rsoc;
 	else
 		*val = 0;
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1258,7 +1258,7 @@ static int shutdown_delay_get(struct bq_fg_chip *gm,
 		*val = gm->shutdown_delay;
 	else
 		*val = 0;
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1268,7 +1268,7 @@ static int shutdown_delay_set(struct bq_fg_chip *gm,
 {
 	if (gm)
 		gm->fake_shutdown_delay_enable = val;
-	fg_err("%s %d\n", __func__, val);
+	fg_dbg("%s %d\n", __func__, val);
 	return 0;
 }
 
@@ -1280,7 +1280,7 @@ static int capacity_raw_get(struct bq_fg_chip *gm,
 		*val = gm->raw_soc;
 	else
 		*val = 0;
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1292,7 +1292,7 @@ static int soc_decimal_get(struct bq_fg_chip *gm,
 		*val = fg_get_soc_decimal(gm);
 	else
 		*val = 0;
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1304,7 +1304,7 @@ static int av_current_get(struct bq_fg_chip *gm,
 		*val = fg_read_avg_current(gm);
 	else
 		*val = 0;
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1316,7 +1316,7 @@ static int soc_decimal_rate_get(struct bq_fg_chip *gm,
 		*val = fg_get_soc_decimal_rate(gm);
 	else
 		*val = 0;
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1328,7 +1328,7 @@ static int resistance_id_get(struct bq_fg_chip *gm,
 		*val = 100000;
 	else
 		*val = 0;
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1340,7 +1340,7 @@ static int resistance_get(struct bq_fg_chip *gm,
 		*val = 100000;
 	else
 		*val = 0;
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1352,7 +1352,7 @@ static int authentic_get(struct bq_fg_chip *gm,
 		*val = gm->authenticate;
 	else
 		*val = 0;
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1362,7 +1362,7 @@ static int authentic_set(struct bq_fg_chip *gm,
 {
 	if (gm)
 		gm->authenticate = !!val;
-	fg_err("%s %d\n", __func__, val);
+	fg_dbg("%s %d\n", __func__, val);
 	return 0;
 }
 
@@ -1374,7 +1374,7 @@ static int shutdown_mode_get(struct bq_fg_chip *gm,
 		*val = gm->authenticate;
 	else
 		*val = 0;
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1384,7 +1384,7 @@ static int shutdown_mode_set(struct bq_fg_chip *gm,
 {
 	if (gm)
 		fg_set_shutdown_mode(gm);
-	fg_err("%s %d\n", __func__, val);
+	fg_dbg("%s %d\n", __func__, val);
 	return 0;
 }
 
@@ -1396,7 +1396,7 @@ static int chip_ok_get(struct bq_fg_chip *gm,
 		*val = gm->chip_ok;
 	else
 		*val = 0;
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1408,7 +1408,7 @@ static int shutdown_voltage_get(struct bq_fg_chip *gm,
 		*val = gm->shutdown_voltage;
 	else
 		*val = 0;
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1420,7 +1420,7 @@ static int charge_done_get(struct bq_fg_chip *gm,
 		*val = gm->batt_fc;
 	else
 		*val = 0;
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1432,7 +1432,7 @@ static int soh_get(struct bq_fg_chip *gm,
 		*val = gm->soh;
 	else
 		*val = 0;
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1441,7 +1441,7 @@ static int bms_slave_connect_error_get(struct bq_fg_chip *gm,
 	int *val)
 {
 	*val = gpio_get_value(gm->slave_connect_gpio);
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1453,7 +1453,7 @@ static int cell_supplier_get(struct bq_fg_chip *gm,
 		*val = gm->cell_supplier;
 	else
 		*val = 0;
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1470,7 +1470,7 @@ static int i2c_error_count_get(struct bq_fg_chip *gm,
 		*val = gm->i2c_error_count;
 	else
 		*val = 0;
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1480,7 +1480,7 @@ static int i2c_error_count_set(struct bq_fg_chip *gm,
 {
 	if (gm)
 		gm->fake_i2c_error_count = val;
-	fg_err("%s %d\n", __func__, val);
+	fg_dbg("%s %d\n", __func__, val);
 	return 0;
 }
 
@@ -1543,7 +1543,7 @@ static int temp_max_get(struct bq_fg_chip *gm,
 		fg_err("failed to get FG_MAC_CMD_LIFETIME1\n");
 	*val = data_limetime1[6];
 
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1580,7 +1580,7 @@ static int time_ot_get(struct bq_fg_chip *gm,
 	else if (data[2] == '4') //NVT
 		*val = (data_limetime3[15] << 8) | (data_limetime3[14] << 0);
 
-	fg_err("%s %d\n", __func__, *val);
+	fg_dbg("%s %d\n", __func__, *val);
 	return 0;
 }
 
@@ -1605,7 +1605,7 @@ int isc_alert_level_get(struct bq_fg_chip *gm,
 		return ret;
 	}
 	*val = isc_alert_level;
-	fg_err("%s:now isc:%d.\n", __func__, *val);
+	fg_dbg("%s:now isc:%d.\n", __func__, *val);
 	return ret;
 }
 
@@ -1630,7 +1630,7 @@ int soa_alert_level_get(struct bq_fg_chip *gm,
 		return ret;
 	}
 	*val = soa_alert_level;
-	fg_err("%s:now soa:%d.\n", __func__, *val);
+	fg_dbg("%s:now soa:%d.\n", __func__, *val);
 	return ret;
 }
 
@@ -2411,7 +2411,7 @@ static int fg_probe(struct i2c_client *client, const struct i2c_device_id *id)
 
 	/* init fast charge mode */
 	data[0] = 0;
-	fg_err("-fastcharge init-\n");
+	fg_dbg("-fastcharge init-\n");
 	ret = fg_mac_write_block(bq, FG_MAC_CMD_FASTCHARGE_DIS, data, 2);
 	if (ret) {
 		fg_err("%s failed to write fastcharge = %d\n", bq->log_tag, ret);
@@ -2427,7 +2427,7 @@ static int fg_suspend(struct device *dev)
 	struct i2c_client *client = to_i2c_client(dev);
 	struct bq_fg_chip *bq = i2c_get_clientdata(client);
 	atomic_set(&bq->fg_in_sleep, 1);
-	fg_err("%s in sleep\n", __func__);
+	fg_dbg("%s in sleep\n", __func__);
 
 	cancel_delayed_work_sync(&bq->monitor_work);
 
@@ -2439,7 +2439,7 @@ static int fg_resume(struct device *dev)
 	struct i2c_client *client = to_i2c_client(dev);
 	struct bq_fg_chip *bq = i2c_get_clientdata(client);
 	atomic_set(&bq->fg_in_sleep, 0);
-	fg_err("%s resume in sleep\n", __func__);
+	fg_dbg("%s resume in sleep\n", __func__);
 	if (!bq->bms_wakelock->active)
 		__pm_stay_awake(bq->bms_wakelock);
 	schedule_delayed_work(&bq->monitor_work, 0);
@@ -2462,7 +2462,7 @@ static void fg_shutdown(struct i2c_client *client)
 {
 	struct bq_fg_chip *bq = i2c_get_clientdata(client);
 
-	fg_err("%s bq fuel gauge driver shutdown!\n", bq->log_tag);
+	fg_dbg("%s bq fuel gauge driver shutdown!\n", bq->log_tag);
 }
 
 static struct of_device_id fg_match_table[] = {

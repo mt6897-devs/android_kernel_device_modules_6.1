@@ -6,10 +6,14 @@
 #define FP_DRIVER_H
 
 /**************************debug******************************/
-#define DEBUG
 #define pr_fmt(fmt) "xiaomi-fp %s: " fmt, __func__
+#ifdef DEBUG
 #define FUNC_ENTRY() pr_debug(" enter\n")
 #define FUNC_EXIT() pr_debug(" exit\n")
+#else
+#define FUNC_ENTRY() do {} while (0)
+#define FUNC_EXIT() do {} while (0)
+#endif
 
 #include <linux/types.h>
 #include <linux/netlink.h>
